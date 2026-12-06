@@ -142,6 +142,7 @@ jay-stack dev
 
 | File | Plugin | Description |
 | --- | --- | --- |
+| [aiditor-galleries.md](aiditor-galleries.md) | aiditor-galleries | Headless gallery engine (active item, prev/next, thumbnails, swipe, keyboard, autoplay, lightbox) and pointer tracker, driven by CSS hooks. Every visual variant — fade, slide, stack, coverflow, 3D ring, cube — is plain CSS on top of the same engine. |
 | [accordion.md](accordion.md) | ui-kit | Collapsible sections using native `<details>` / `<summary>`. Pure HTML, no component needed. |
 | [click-popover.md](click-popover.md) | ui-kit | Popup dialog on button click with auto-dismiss on click outside. Pure HTML using `popovertarget`, no component needed. |
 | [clipboard-copy.md](clipboard-copy.md) | ui-kit | Copy-to-clipboard button with "Copied!" feedback. Headless component — requires import. |
@@ -161,7 +162,6 @@ jay-stack dev
 | [focus-and-dialogs.md](focus-and-dialogs.md) | a11y-validator | Keyboard focus, modal dialogs, popovers and scroll lock, and how to fix each a11y-validator focus warning. |
 | [forms-and-autofill.md](forms-and-autofill.md) | a11y-validator | Labels, hints, error messages, validation styling and autocomplete, and how to fix each `[a11y/…]` form finding. |
 | [swipe-gestures.md](swipe-gestures.md) | a11y-validator | Build swipeable tabs, carousels and galleries with CSS scroll snap, and how to fix each `SWIPE-…` warning. |
-| [aiditor-galleries.md](aiditor-galleries.md) | aiditor-galleries | Headless gallery engine (active item, prev/next, thumbnails, swipe, keyboard, autoplay, lightbox) and pointer tracker, driven by CSS hooks. Every visual variant — fade, slide, stack, coverflow, 3D ring, cube — is plain CSS on top of the same engine. |
 | [design-system.md](design-system.md) | design-system-validator | The project uses a `DESIGN.md` file to define design tokens — colors, typography, spacing, rounded corners, and component specs. The validator enforces these tokens across all `.jay-html` pages. |
 | [font-fallback-patterns.md](font-fallback-patterns.md) | design-system-validator | ## Why metric-matched fallbacks matter |
 | [reduced-motion.md](reduced-motion.md) | design-system-validator | Some people get dizzy or sick from motion on screen (vestibular disorders). They turn on |
