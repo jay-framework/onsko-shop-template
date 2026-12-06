@@ -548,6 +548,10 @@
       animation-delay: 1.5s, 0.45s;
     }
 
+    .hero h1.happy-text span:nth-child(5) {
+      animation-delay: 2.0s, 0.6s;
+    }
+
     .hero p {
       font-family: 'kepler-w03-light-scd-cp', serif;
       font-size: clamp(12px, 3.19vw, 64px);
@@ -1678,7 +1682,7 @@
         fetchpriority="high">
       <div class="hero-content">
         <div class="hero-line-clip">
-          <h1 class="happy-text"><span>Y</span><span>o</span><span>a</span><span>v</span></h1>
+          <h1 class="happy-text"><span>o</span><span>n</span><span>s</span><span>k</span><span>o</span></h1>
         </div>
         <div class="hero-line-clip">
           <p class="happy-text">
