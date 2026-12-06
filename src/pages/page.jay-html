@@ -656,9 +656,14 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 32px;
-      animation: hero-float-in 1s ease-out both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .best-sellers-header {
+        animation: hero-float-in 1s ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 30%;
+      }
     }
 
     .best-sellers-header .section-title {
@@ -688,9 +693,15 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 24px;
-      animation: hero-float-in 1s ease-out both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .best-sellers-grid {
+        animation: hero-float-in 1s ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 30%;
+        scroll-behavior: smooth;
+      }
     }
 
     .best-sellers .product-card {
@@ -748,9 +759,14 @@
       overflow: hidden;
       border-radius: 20px 20px 0 0;
       /* design-system: allow */
-      animation: hero-float-in 1s ease-out both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .fold3-banner {
+        animation: hero-float-in 1s ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 30%;
+      }
     }
 
     .fold3-banner-bg {
@@ -993,9 +1009,14 @@
       height: 40vw;
       /* design-system: allow */
       color: transparent;
-      animation: our-story-rise 1s ease-out both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .our-story-background {
+        animation: our-story-rise 1s ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 30%;
+      }
     }
 
     /* Layer 3: text (top) — design-system: allow (viewport-relative parallax layout) */
@@ -1225,14 +1246,18 @@
       will-change: transform;
     }
 
-    .ig-row-1 {
-      animation: ig-scroll-left linear both;
-      animation-timeline: scroll(root);
+    @media (prefers-reduced-motion: no-preference) {
+      .ig-row-1 {
+        animation: ig-scroll-left linear both;
+        animation-timeline: scroll(root);
+      }
     }
 
-    .ig-row-2 {
-      animation: ig-scroll-right linear both;
-      animation-timeline: scroll(root);
+    @media (prefers-reduced-motion: no-preference) {
+      .ig-row-2 {
+        animation: ig-scroll-right linear both;
+        animation-timeline: scroll(root);
+      }
     }
 
     @keyframes ig-scroll-left {
@@ -1290,7 +1315,7 @@
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
-        scroll-behavior: smooth;
+        overscroll-behavior-x: contain;
         -webkit-overflow-scrolling: touch;
         gap: 16px;
         padding: 0 5%;
@@ -1605,8 +1630,8 @@
                   d="M16.392 9.5A2.626 2.626 0 0 0 19 6.875a2.63 2.63 0 0 0-2.624-2.626c-.723 0-1.412.149-2.04.413a5.2 5.2 0 0 0 .413-2.04A2.62 2.62 0 0 0 12.124.003 2.62 2.62 0 0 0 9.5 2.607 2.626 2.626 0 0 0 6.876 0 2.63 2.63 0 0 0 4.25 2.625c0 .723.147 1.413.413 2.04a5.25 5.25 0 0 0-2.04-.413A2.623 2.623 0 0 0 .002 6.877a2.62 2.62 0 0 0 2.606 2.624A2.626 2.626 0 0 0 0 12.126a2.627 2.627 0 0 0 2.624 2.624 5.2 5.2 0 0 0 2.04-.413 5.2 5.2 0 0 0-.413 2.04 2.62 2.62 0 0 0 2.625 2.621A2.62 2.62 0 0 0 9.5 16.393 2.626 2.626 0 0 0 12.124 19a2.63 2.63 0 0 0 2.625-2.625c0-.723-.147-1.412-.413-2.04a5.2 5.2 0 0 0 2.04.413 2.624 2.624 0 0 0 .016-5.249m-6.895 1.626c-.723 0-1.414.148-2.04.413a5.2 5.2 0 0 0 .413-2.04 5.2 5.2 0 0 0-.413-2.04 5.2 5.2 0 0 0 2.04.413 5.2 5.2 0 0 0 2.04-.412 5.2 5.2 0 0 0-.413 2.04c0 .722.147 1.412.413 2.039a5.25 5.25 0 0 0-2.04-.413">
                 </path>
               </svg></span> onsko</a>
-          <nav class="home-nav"><a href="#top" class="active" override="href">home</a><a href="/products">shop</a><a
-              href="#our-story">about</a></nav>
+          <nav class="home-nav"><a href="#top" class="active" override="href">home</a><a
+              href="/products">shop</a><a href="#our-story">about</a></nav>
           <div class="home-header-actions"><jay:login-indicator><button if="!isLoggedIn"
                 ref="loginButton" class="home-action-text home-login-btn">log in</button><span
                 if="isLoggedIn" class="home-action-text">{memberName}</span><button if="isLoggedIn"
@@ -1638,8 +1663,8 @@
             <line x1="6" y1="6" x2="18" y2="18"></line>
             <line x1="6" y1="18" x2="18" y2="6"></line>
           </svg></button></div>
-      <nav class="mobile-menu-nav"><a href="#top" class="active" override="href">home</a><a href="/products">shop</a><a
-          href="#our-story">about</a></nav>
+      <nav class="mobile-menu-nav"><a href="#top" class="active" override="href">home</a><a
+          href="/products">shop</a><a href="#our-story">about</a></nav>
       <div class="mobile-menu-login"><jay:login-indicator><button if="!isLoggedIn" ref="loginButton"
             class="mobile-login-btn" popovertarget="mobile-menu" popovertargetaction="hide">log
             in</button><span if="isLoggedIn">{memberName}</span><button if="isLoggedIn"
@@ -1834,7 +1859,7 @@
             <div class="footer-col footer-newsletter">
               <h3>subscribe to our newsletter</h3>
               <p>be the first to know about our hottest discounts</p><label for="footer-email">Email
-                *</label><input type="email" id="footer-email" class="input"
+                *</label><input type="email" id="footer-email" class="input" autocomplete="email"
                 placeholder="your email" aria-label="Email for newsletter"><label
                 class="newsletter-checkbox"><input type="checkbox"> Yes, subscribe me to your
                 newsletter. *</label><button class="btn btn-cta">subscribe</button>

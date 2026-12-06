@@ -112,7 +112,8 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; height: 100%; }
+html { height: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
   font-family: var(--font-primary);
@@ -725,7 +726,7 @@ input, select, textarea { font-family: inherit; }
   color: var(--text-primary);
 }
 
-.quantity-input:focus { outline: none; }
+.quantity-input:focus:not(:focus-visible) { outline: none; }
 
 .product-actions {
   display: flex;
@@ -944,7 +945,7 @@ input, select, textarea { font-family: inherit; }
   color: var(--text-primary);
 }
 
-.qty-input:focus { outline: none; }
+.qty-input:focus:not(:focus-visible) { outline: none; }
 
 .remove-btn {
   font-size: 13px;
@@ -1198,11 +1199,27 @@ input, select, textarea { font-family: inherit; }
    Reduced Motion
    ============================================================================ */
 
+/* Stop decorative movement for users who ask for less motion. State feedback
+   (cart flash, loading spinners) keeps running; scroll-driven animations and
+   smooth scrolling are opted in under no-preference where they are declared. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
-    transition-duration: 0s !important;
-    scroll-behavior: auto !important;
+  .home-header.header-ready,
+  .site-header,
+  .hero-bg-image,
+  .hero-line-clip > *,
+  .hero .happy-text,
+  .hero .happy-text span,
+  .marquee,
+  .our-story-img-left,
+  .our-story-img-right,
+  .sidebar-section-title,
+  .filter-section-title,
+  .filter-toggle-btn:hover,
+  .price-filter-header:hover .price-filter-toggle,
+  .category-list a,
+  .category-list a.active::before,
+  .price-slider-track,
+  .price-slider-values {
+    animation: none !important;
   }
 }
