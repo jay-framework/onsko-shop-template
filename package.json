@@ -4,6 +4,8 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "postinstall": "npm run fix-lockfile",
+    "fix-lockfile": "node scripts/fix-lockfile-registry.mjs",
     "setup": "jay-stack-cli setup",
     "dev": "jay-stack-cli dev",
     "agent-kit": "jay-stack-cli agent-kit",
