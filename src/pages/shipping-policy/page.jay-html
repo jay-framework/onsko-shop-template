@@ -597,7 +597,7 @@
             <div class="footer-col footer-newsletter">
               <h3>subscribe to our newsletter</h3>
               <p>be the first to know about our hottest discounts</p><label for="footer-email">Email
-                *</label><input type="email" id="footer-email" class="input"
+                *</label><input type="email" id="footer-email" class="input" autocomplete="email"
                 placeholder="your email" aria-label="Email for newsletter"><label
                 class="newsletter-checkbox"><input type="checkbox"> Yes, subscribe me to your
                 newsletter. *</label><button class="btn btn-cta">subscribe</button>

@@ -1,4 +1,18 @@
 plugins:
+  - name: aiditor-galleries
+    path: ./node_modules/@jay-framework/aiditor-galleries
+    contracts:
+      - name: gallery
+        description: Active-item engine for slideshows, thumbnails, stacks, 3D carousels
+          and lightboxes — index, prev/next, thumbs, swipe, keyboard, autoplay,
+          dialog; CSS hooks --offset / data-gallery-state on items
+        type: static
+        path: ./node_modules/@jay-framework/aiditor-galleries/dist/gallery.jay-contract
+      - name: pointer-track
+        description: Writes pointer position as CSS variables on a surface and the
+          hovered item — tilt grids, spotlights, cursor-following previews
+        type: static
+        path: ./node_modules/@jay-framework/aiditor-galleries/dist/pointer-track.jay-contract
   - name: ui-kit
     path: ./node_modules/@jay-framework/ui-kit
     contracts:
@@ -346,6 +360,27 @@ plugins:
     routes:
       - path: /aiditor
         description: AIditor — visual AI-driven code editor
+  - name: aiditor-borders
+    path: ./node_modules/@jay-framework/aiditor-borders
+    contracts: []
+  - name: aiditor-inputs
+    path: ./node_modules/@jay-framework/aiditor-inputs
+    contracts: []
+  - name: aiditor-layouts
+    path: ./node_modules/@jay-framework/aiditor-layouts
+    contracts: []
+  - name: aiditor-motion
+    path: ./node_modules/@jay-framework/aiditor-motion
+    contracts: []
+  - name: aiditor-navigation
+    path: ./node_modules/@jay-framework/aiditor-navigation
+    contracts: []
+  - name: aiditor-overlays
+    path: ./node_modules/@jay-framework/aiditor-overlays
+    contracts: []
+  - name: aiditor-quill
+    path: ./node_modules/@jay-framework/aiditor-quill
+    contracts: []
   - name: design-system-validator
     path: ./node_modules/@jay-framework/design-system-validator
     contracts: []
