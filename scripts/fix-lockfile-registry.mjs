@@ -1,20 +1,31 @@
 #!/usr/bin/env node
-// Rewrites package-lock.json "resolved" URLs that point at the internal Wix
-// npm registry so they point at the public npm registry instead.
-// Runs as a postinstall hook; safe to run manually: `node scripts/fix-lockfile-registry.mjs`.
+// Rewrites internal Wix npm registry URLs in package-lock.json to the public
+// npm registry, so the example installs outside the Wix network.
+// Integrity hashes are unchanged: the tarballs are identical.
+// Runs as the root postinstall. npm skips that on `npm install <pkg>`, so run
+// `npm run fix-lockfile` after adding a dependency.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const INTERNAL = /https:\/\/npm\.dev\.wixpress\.com\/api\/npm\/npm-repos\//g;
-const PUBLIC = 'https://registry.npmjs.org/';
+const PUBLIC_REGISTRY = 'https://registry.npmjs.org/';
+const INTERNAL_REGISTRY = /https?:\/\/npm\.dev\.wixpress\.com\/(?:api\/npm\/npm-repos\/)?/g;
+const FORBIDDEN = /wixpress\.com/;
 
 const lockPath = join(dirname(fileURLToPath(import.meta.url)), '..', 'package-lock.json');
 if (!existsSync(lockPath)) process.exit(0);
 
 const original = readFileSync(lockPath, 'utf8');
-const matches = original.match(INTERNAL);
-if (!matches) process.exit(0);
+const matches = original.match(INTERNAL_REGISTRY);
+const fixed = matches ? original.replace(INTERNAL_REGISTRY, PUBLIC_REGISTRY) : original;
 
-writeFileSync(lockPath, original.replace(INTERNAL, PUBLIC));
-console.log(`fix-lockfile-registry: rewrote ${matches.length} internal registry URL(s) to ${PUBLIC}`);
+if (matches) {
+  writeFileSync(lockPath, fixed);
+  console.log(`fix-lockfile-registry: rewrote ${matches.length} internal registry URL(s) in package-lock.json to ${PUBLIC_REGISTRY}`);
+}
+
+const leftover = fixed.split('\n').find((line) => FORBIDDEN.test(line));
+if (leftover) {
+  console.error(`fix-lockfile-registry: package-lock.json still references wixpress.com: ${leftover.trim()}`);
+  process.exit(1);
+}
