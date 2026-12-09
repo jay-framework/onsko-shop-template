@@ -1,7 +1,8 @@
 {
+  "specVersion": "1.0",
   "entries": [
     {
-      "identifier": "urn:air:onsko:catalog:products",
+      "identifier": "urn:air:onsko.example.com:catalog:products",
       "displayName": "onsko Product Catalog",
       "type": "application/ld+json",
       "url": "https://onsko.example.com/sitemap.xml",
