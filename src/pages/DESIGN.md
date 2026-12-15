@@ -3,12 +3,11 @@
 # A warm, premium beauty brand with rounded edges and natural tones.
 # Deep green/orange palette, rounded cards, soft shadows, light blue product backgrounds.
 
+name: Onsko Beauty Design System
 colors:
   # Backgrounds
-  bg-primary: '#f9f5f0'
   bg-secondary: '#f0ebe4'
   bg-card: '#ffffff'
-  bg-product-image: '#c5d8e8'
   bg-footer: '#2d4d3f'
   bg-mobile-menu: '#f5f3ef'
   bg-story: '#a0c8ff'
@@ -46,8 +45,11 @@ colors:
   # Feature accents
   blue-accent: '#bdd8f1'
   lime: '#d5e955'
-  warm-orange: '#e8874a'
   neutral-card: '#e0dbd4'
+  main:
+    bg-product-image: '#0b3a60'
+    warm-orange: '#e8874a'
+    bg-primary: '#f9f5f0'
 
 typography:
   hero-headline:
@@ -247,7 +249,7 @@ typography:
 spacing:
   2xs: 2px
   4xs: 4px
-  xs: 6px
+  xs: 7px
   sm: 8px
   base: 10px
   md: 12px
