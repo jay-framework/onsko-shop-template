@@ -293,7 +293,7 @@ components:
     backgroundColor: '{colors.bg-card}'
     rounded: '{rounded.lg}'
   product-card-image:
-    backgroundColor: '{colors.bg-product-image}'
+    backgroundColor: '{colors.main.bg-product-image}'
   product-card-name:
     fontFamily: Poppins
     fontSize: 14px
